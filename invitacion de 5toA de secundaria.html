@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación al Acto Cívico</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(270deg, #ff595e, #ffca3a, #8ac926, #1982c4);
+    background-size: 800% 800%;
+    animation: fondo 15s ease infinite;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  @keyframes fondo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Hoja inicial que cubre todo */
+  .pantalla-inicial {
+    position: fixed;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background: linear-gradient(to bottom, #d52b1e 33%, #ffd100 33%, #ffd100 66%, #1eb53a 66%);
+    color: #fff;
+    font-size: 3em;
+    font-weight: bold;
+    text-align: center;
+    transition: opacity 0.8s ease;
+  }
+
+  /* Carta con mensaje */
+  .carta {
+    position: relative;
+    width: 85%;
+    max-width: 600px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.5);
+    text-align: center;
+    padding: 25px 20px;
+    z-index: 1;
+    overflow-y: auto;
+    display: none; /* oculto inicialmente */
+  }
+
+  .carta h1 {
+    margin: 0 0 15px 0;
+    font-size: 2.5em; /* título agrandado */
+    color: #1982c4;  /* azul */
+  }
+
+  .carta p {
+    font-size: 1em;
+    color: #333;
+    line-height: 1.4em;
+  }
+
+  /* Decoraciones: banderas de Bolivia verticales */
+  .decoracion.bandera {
+    width: 7vw;  /* más estrecha */
+    height: 12vw; /* más alta */
+    background: linear-gradient(to bottom, #d52b1e 33%, #ffd100 33%, #ffd100 66%, #1eb53a 66%);
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.3);
+    position: absolute;
+    z-index: 0;
+    transform: rotate(0deg); /* vertical */
+  }
+
+  /* Texto central grande "5to A" */
+  .texto-central {
+    position: absolute;
+    font-size: 12vw;
+    font-weight: 900;
+    color: #ffb703;
+    text-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    transform: rotate(-15deg);
+    animation: moverCentral 6s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+
+  @keyframes moverCentral {
+    0% { transform: rotate(-15deg) translateY(0); }
+    100% { transform: rotate(-15deg) translateY(-15px); }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Pantalla inicial con "Abrir" -->
+<div class="pantalla-inicial" onclick="abrirMensaje()">
+  ABRIR
+</div>
+
+<!-- Carta con mensaje -->
+<div class="carta">
+  <h1>Invitación al Acto Cívico</h1>
+  <p>
+    Invitamos a todos los profesores al acto cívico del día lunes,<br>
+    que será realizado por los estudiantes de <strong>5to "A"</strong> de secundaria.<br><br>
+    Después del acto, están cordialmente invitados a servirse un delicioso platillo<br>
+    preparado con mucho cariño por nuestros representantes.<br><br>
+    ¡Los esperamos con entusiasmo y alegría patriótica!
+  </p>
+</div>
+
+<!-- Decoraciones: banderas de Bolivia verticales -->
+<div class="decoracion bandera" style="top:10%; left:5%;"></div>
+<div class="decoracion bandera" style="top:50%; left:30%;"></div>
+<div class="decoracion bandera" style="top:30%; left:70%;"></div>
+<div class="decoracion bandera" style="top:60%; left:50%;"></div>
+
+<!-- Texto central grande -->
+<div class="texto-central">5to "A"</div>
+
+<script>
+function abrirMensaje() {
+  const pantalla = document.querySelector('.pantalla-inicial');
+  const carta = document.querySelector('.carta');
+
+  // Desaparece la pantalla inicial
+  pantalla.style.opacity = '0';
+  setTimeout(() => {
+    pantalla.style.display = 'none';
+    carta.style.display = 'block';
+  }, 500);
+
+  // Movimiento aleatorio de banderas
+  const banderas = document.querySelectorAll('.decoracion.bandera');
+  banderas.forEach(b => {
+    function moverAleatorio() {
+      const x = Math.random() * (window.innerWidth - b.offsetWidth);
+      const y = Math.random() * (window.innerHeight - b.offsetHeight);
+      b.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    setInterval(moverAleatorio, 3000);
+    moverAleatorio();
+  });
+}
+</script>
+
+</body>
+</html>
